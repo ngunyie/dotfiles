@@ -85,7 +85,7 @@ source $ZSH/oh-my-zsh.sh
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'
 # else
-#   export EDITOR='mvim'
+#   export EDITOR='nvim'
 # fi
 
 # Compilation flags
@@ -103,10 +103,22 @@ alias ffprobe="ffprobe -hide_banner"
 alias autocorrect-pic="convert -auto-gamma -auto-level -normalize"
 alias nmap="/cygdrive/d/Program\ Files\ \(x86\)/Nmap/nmap.exe"
 alias hst="history | sort -uk2 | sort -nr | cut -c 8- | fzf | tr -d '\n' | pbcopy"
-# alias mpv="mpv.com"
+alias pandoc-cygwin="pandoc --pdf-engine `cygpath -aw /usr/local/bin/pdflatex.exe`"
 alias kjv="kjv -W"
-alias pbcopy="cat >/dev/clipboard"
-alias pbpaste="cat /dev/clipboard"
+
+gvim() {
+   OLD_HOME=$HOME
+   OLD_VIMRUNTIME=$VIMRUNTIME
+   export HOME=/cygdrive/c/Users/ngunyi/
+   export VIMRUNTIME="D:\Program Files (x86)\VIM\vim91"
+   TARGET=$(cygpath -w $1)   
+   (/cygdrive/d/Program\ Files\ \(x86\)/Vim/vim91/gvim.exe $TARGET &)
+   export HOME=$OLD_HOME
+   export VIMRUNTIME=$OLD_VIMRUNTIME
+} 
+
+#alias pbcopy="cat >/dev/clipboard"
+#alias pbpaste="cat /dev/clipboard"
 # alias ffmpeg64="ffmpeg -hide_banner"
 # alias nvim="nvim $( cygpath -pw )"
 if [ -e /dev/clipboard ]; then
@@ -114,7 +126,15 @@ if [ -e /dev/clipboard ]; then
   alias pbpaste="cat /dev/clipboard"
 fi
 
+cdc()
+{
+        cb=$(cat /dev/clipboard)
+        test -n "$cb" || { echo "Cannot 'cd': Windows clipboard is empty"; return 0; }
+        cd "$cb"
+}
+
 bindkey -v
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
 mount -c /
