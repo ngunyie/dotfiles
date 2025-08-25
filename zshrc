@@ -106,6 +106,11 @@ alias hst="history | sort -uk2 | sort -nr | cut -c 8- | fzf | tr -d '\n' | pbcop
 alias pandoc-cygwin="pandoc --pdf-engine `cygpath -aw /usr/local/bin/pdflatex.exe`"
 alias kjv="kjv -W"
 
+service_label() {
+    date -d "`basename $(pwd)`" +"%a, %b %d, %Y" >> text.txt
+}
+
+
 gvim() {
    OLD_HOME=$HOME
    OLD_VIMRUNTIME=$VIMRUNTIME
