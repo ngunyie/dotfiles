@@ -285,9 +285,7 @@ export -f npm
 function npx() { cmd /c $(cygpath -w $NODEJS_HOME/npx.cmd) "$@"; }
 export -f npx
 
-export PATH="/home/ngunyi/bin:/home/ngunyi/.local/bin:/home/ngunyi/.zeranoe/mingw-w64/x86_64/bin:$PATH:$NODEJS_HOME"
 
-export PKG_CONFIG_PATH="/home/ngunyi/.zeranoe/mingw-w64/x86_64/x86_64-w64-mingw32/lib/pkgconfig"
 
 bind "set completion-ignore-case on" 
 
